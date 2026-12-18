@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design system — Abdullah Nasser</title>
+<meta name="description" content="The tokens, type scale, components and Arabic rules behind abdullahnaser3.github.io/portfolio.">
+<link rel="stylesheet" href="./site.css">
+<style>
+  .ds{max-width:760px;margin:0 auto;padding:28px 18px 64px;box-sizing:border-box;font-family:var(--font-text);color:var(--ink)}
+  .ds a{color:var(--accent-ink)}
+  .ds__top{border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:26px}
+  .ds__kicker{font-family:var(--font-mono);font-size:9.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-3);margin:0 0 10px}
+  .ds__title{font-family:var(--font-display);font-weight:600;font-size:34px;line-height:1.06;margin:0 0 10px;letter-spacing:-.01em}
+  .ds__lead{font-size:15px;line-height:1.55;margin:0;max-width:52ch;color:var(--ink-2)}
+  .ds h2{font-family:var(--font-mono);font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;font-weight:400;color:var(--ink-3);margin:36px 0 14px;padding-top:14px;border-top:1px solid var(--line)}
+  .ds h3{font-family:var(--font-display);font-size:17px;margin:18px 0 6px}
+  .ds p{font-size:14px;line-height:1.6;margin:0 0 12px;max-width:56ch;color:var(--ink-2)}
+  .ds ul{font-size:14px;line-height:1.65;margin:0 0 12px;padding-left:18px;color:var(--ink-2);max-width:56ch}
+  .ds li{margin-bottom:4px}
+  .ds code{font-family:var(--font-mono);font-size:12px;background:var(--paper-deep);padding:1px 4px;border-radius:3px}
+  .ds__sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin:0 0 6px}
+  .ds__sw div{border:1px solid var(--line);border-radius:var(--radius-card);overflow:hidden;background:var(--paper-raised)}
+  .ds__chip{height:44px}
+  .ds__meta{padding:7px 9px;font-family:var(--font-mono);font-size:9px;letter-spacing:.1em;line-height:1.5;color:var(--ink-3);text-transform:uppercase}
+  .ds__meta b{display:block;color:var(--ink);font-weight:400;letter-spacing:.14em}
+  .ds__row{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 18px;padding:9px 0;border-bottom:1px solid var(--line)}
+  .ds__row span:last-child{font-family:var(--font-mono);font-size:9.5px;color:var(--ink-3);margin-left:auto}
+  .ds__demo{border:1px solid var(--line);border-radius:var(--radius-card);padding:16px;background:var(--paper-raised);margin:0 0 12px}
+  .ds__demo--dark{background:var(--film-ink);color:var(--paper-raised)}
+  .ds__ar{direction:rtl;text-align:right;font-family:var(--font-arabic);line-height:1.8;font-size:15px;color:var(--ink-2);margin:0 0 12px;max-width:56ch}
+  .ds__foot{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font-size:12px;line-height:1.6;color:var(--ink-3)}
+  .ds__foot a{margin-right:14px}
+</style>
+</head>
+<body>
+<main class="ds">
+
+  <div class="ds__top">
+    <p class="ds__kicker">Abdullah Nasser — portfolio</p>
+    <h1 class="ds__title">Design system</h1>
+    <p class="ds__lead">The rules the site is built on: colour, type, spacing, components and the Arabic layer. One stylesheet, one set of tokens, no framework. This page is the reference I use when adding anything new.</p>
+  </div>
+
+  <p><a href="./">← Back to the portfolio</a></p>
+
+  <h2>How it is built</h2>
+  <p>Everything lives in <code>main.css</code>. Values are declared once as CSS custom properties on <code>:root</code> and every component reads from them, so a change to a token moves the whole site. Layout is one column capped at <code>--page-max</code>, with a single breakpoint at 900px for wider screens and a small-screen pass at 520px.</p>
+  <p>It is deliberately small. There is no published component library and no Figma library behind this page: it is the actual CSS the site ships, documented so the next change stays consistent with the last one.</p>
+
+  <h2>Colour</h2>
+  <p>A warm paper base with one brass accent. Ink does the work of hierarchy; the accent is reserved for the one action that matters in a view.</p>
+  <div class="ds__sw">
+    <div><div class="ds__chip" style="background:#f7f4ee"></div><div class="ds__meta"><b>Paper</b>#F7F4EE · page</div></div>
+    <div><div class="ds__chip" style="background:#fbf9f4"></div><div class="ds__meta"><b>Raised</b>#FBF9F4 · cards</div></div>
+    <div><div class="ds__chip" style="background:#f1ece2"></div><div class="ds__meta"><b>Deep</b>#F1ECE2 · wells</div></div>
+    <div><div class="ds__chip" style="background:#201e1a"></div><div class="ds__meta"><b>Ink</b>#201E1A · text</div></div>
+    <div><div class="ds__chip" style="background:#4d483e"></div><div class="ds__meta"><b>Ink 2</b>#4D483E · body</div></div>
+    <div><div class="ds__chip" style="background:#7a7265"></div><div class="ds__meta"><b>Ink 3</b>#7A7265 · meta</div></div>
+    <div><div class="ds__chip" style="background:#8a6a34"></div><div class="ds__meta"><b>Accent</b>#8A6A34 · brass</div></div>
+    <div><div class="ds__chip" style="background:#0b0d0c"></div><div class="ds__meta"><b>Film ink</b>#0B0D0C · stage</div></div>
+  </div>
+  <p>Hairlines are black at 9% (<code>--line</code>) and 16% (<code>--line-strong</code>) rather than grey, so borders sit on the paper instead of cutting it.</p>
+
+  <h2>Type</h2>
+  <p>Three Latin families and one Arabic face. Playfair carries names and case titles, Inter carries everything you read, Space Mono carries labels, numbers and metadata. IBM Plex Sans Arabic carries the whole Arabic site.</p>
+  <div class="ds__row"><span style="font-family:var(--font-display);font-size:34px;font-weight:600">Ledgerline</span><span>Display · Playfair 600</span></div>
+  <div class="ds__row"><span style="font-size:15px">A renewal runway for finance teams.</span><span>Text · Inter</span></div>
+  <div class="ds__row"><span style="font-family:var(--font-mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase">Case 01 — UI/UX</span><span>Label · Space Mono</span></div>
+  <div class="ds__row"><span style="font-family:var(--font-arabic);font-size:22px">عبدالله ناصر</span><span>Arabic · Plex Sans Arabic</span></div>
+  <p>Scale runs from <code>--t-display</code> 44px (52px wide, 34px small) down to <code>--t-micro</code> 9.5px. Line height tightens as size grows: 1.05 on the display, 1.6 on body copy.</p>
+
+  <h2>Space and layout</h2>
+  <p>Spacing is a 4px scale, <code>--s-1</code> to <code>--s-9</code> (4, 8, 12, 16, 24, 32, 48, 64, 96). Sections are separated by <code>--section-gap</code>, 48px on small screens and 64px wide. Page padding is 18px, 26px above 900px. Radii are 10px on cards, 8px on images, 999px on pills.</p>
+
+  <h2>Components</h2>
+  <h3>Action</h3>
+  <div class="ds__demo">
+    <div class="hero__cta" style="margin:0">
+      <div class="hero__cta-main">
+        <a class="cta cta--primary" href="#/">See my work</a>
+        <a class="cta" href="#/">Email me</a>
+        <a class="cta" href="#/">Download CV (PDF)</a>
+      </div>
+    </div>
+  </div>
+  <p>Pill, 42px tall, mono label. One primary per view, filled with ink and turning brass on hover. Minimum touch height rises to 44px under 520px.</p>
+
+  <h3>Label and tag</h3>
+  <div class="ds__demo">
+    <div class="case__tags" style="margin:0"><span>UX</span><span>Mobile app</span><span>Commerce</span><span>Figma</span></div>
+  </div>
+  <p>Mono, 8.5–10px, 0.16–0.24em tracking, uppercase, hairline border. Labels name sections; tags classify work.</p>
+
+  <h3>Card</h3>
+  <div class="ds__demo">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:center">
+      <div>
+        <div class="case__num">01</div>
+        <div style="font-family:var(--font-display);font-size:22px">Ledgerline</div>
+        <p style="margin:4px 0 0;font-size:13px">A renewal runway for finance teams.</p>
+      </div>
+      <div style="aspect-ratio:4/3;border-radius:8px;background:linear-gradient(140deg,#12352b,#0b241d)"></div>
+    </div>
+  </div>
+  <p>Image, number, title, one line, tags, tools, one link. The image is the work; the text stays quiet beside it.</p>
+
+  <h3>On the dark stage</h3>
+  <div class="ds__demo ds__demo--dark">
+    <div class="film-cap__num" style="color:#9a8a6d">01 / 09 — THE BUILD</div>
+    <div class="film-cap__title" style="color:var(--paper-raised);text-shadow:none">Ledgerline</div>
+    <p style="color:#f4f1e8d6;font-size:13px;margin:0">A renewal runway for finance teams.</p>
+  </div>
+  <p>The film stage keeps its own ink palette and its own LTR direction in both languages, because it is a designed artefact, not page copy.</p>
+
+  <h2>Arabic and RTL</h2>
+  <p>The Arabic site is not a translation pass over the Latin layout. It is the same system with its own face and its own rhythm.</p>
+  <ul>
+    <li><code>dir="rtl"</code> is set on the site wrapper and on <code>documentElement</code>, so the browser flips flow, alignment and scrollbars rather than CSS nudging each block.</li>
+    <li>IBM Plex Sans Arabic for everything, at 1.8 line height, with no letter-spacing and no uppercase: both destroy Arabic joins.</li>
+    <li>Latin numerals and the mono face stay for figures, dates and case numbers; they read as data, not prose.</li>
+    <li>Directional icons flip with the text. The forward arrow points left in Arabic, right in English.</li>
+    <li>The film stage stays LTR, with its captions and controls pinned as designed.</li>
+  </ul>
+  <p class="ds__ar">خمس دراسات حالة شخصية، كل واحدة مبنية حوالي قرار منتج واحد. مش شغل عملاء، والموقع بيقول كده في كل حالة.</p>
+
+  <h2>Motion</h2>
+  <p>Three durations, <code>--dur-1</code> 120ms, <code>--dur-2</code> 200ms, <code>--dur-3</code> 320ms, all on one easing curve. Motion is for state, not decoration: hover, focus, page changes. Everything stops under <code>prefers-reduced-motion</code>.</p>
+
+  <h2>Access</h2>
+  <ul>
+    <li>Text sits at 4.5:1 or better against paper; ink 2 and ink 3 are for body and metadata, never for fine print on tinted fills.</li>
+    <li>Focus is always visible: a 2px accent ring at 2px offset on every interactive element.</li>
+    <li>Touch targets are at least 42px, 44px on small screens.</li>
+    <li>Language is declared on the page and on the wrapper so screen readers switch voice.</li>
+  </ul>
+
+  <p class="ds__foot">Last updated 18 December 2026. Built by hand in HTML, CSS and React.<br><a href="./">Portfolio</a><a href="mailto:abdullah.nasser.dev1@gmail.com">abdullah.nasser.dev1@gmail.com</a><a href="https://www.linkedin.com/in/abdullah-naser-b87638213/">LinkedIn</a></p>
+
+</main>
+</body>
+</html>
