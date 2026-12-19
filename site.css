@@ -236,3 +236,26 @@ html{scroll-behavior:auto}
 .film-cap--ar .film-cap__title{font-size:19px}
 }
 @media(max-width:699px){.site[dir=rtl] .film-cap--ar .film-cap__num{text-align:right}}
+
+/* ---------- Certifications (added 20 Dec 2026) ---------- */
+.certs{margin:var(--section-gap) 0 0}
+.cert-list{list-style:none;margin:0;padding:0}
+.cert-list li{border-top:1px solid var(--line);padding:var(--s-3) 0}
+.cert__head{display:flex;align-items:baseline;gap:6px 10px;justify-content:space-between;flex-wrap:wrap}
+.cert__name{font-family:var(--font-display);font-size:16px;line-height:1.25}
+.cert__date{font-family:var(--font-mono);font-size:8.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent-ink);white-space:nowrap}
+.cert__who{font-size:13px;line-height:1.5;color:var(--ink-3);margin:5px 0 0}
+.site[dir=rtl] .cert__name{font-family:var(--font-arabic);letter-spacing:0;line-height:1.5}
+.site[dir=rtl] .cert__date{font-family:var(--font-arabic);font-size:12px;letter-spacing:0;text-transform:none}
+.site[dir=rtl] .cert__who{font-family:var(--font-arabic);line-height:1.75}
+.cert__name--ar{font-family:var(--font-arabic);font-weight:600;letter-spacing:0;text-align:left}
+.site[dir=rtl] .cert__name--ar{text-align:right}
+@media(max-width:520px){
+.cert{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 12px}
+.cert__head{display:contents}
+.cert__name{font-size:15px;order:1;flex:1 1 100%}
+.cert__who{order:2;margin:4px 0 0}
+.cert__date{order:3;font-size:8px;letter-spacing:.12em;margin:4px 0 0}
+.site[dir=rtl] .cert__date{font-size:11.5px}
+.site[dir=rtl] .cert__who{margin-top:4px}
+}
