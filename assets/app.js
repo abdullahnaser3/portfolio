@@ -72,7 +72,7 @@
   function footer() {
     var f = el("footer", { class: "site-foot" });
     f.innerHTML = '<div class="wrap site-foot__in"><div>' + esc(t(S.brand)) + ' · ' + esc(t(S.role)) + ' · ' + esc(t(S.location)) +
-      '</div><div>' + esc(t(S.availability)) + '</div></div>';
+      '</div><div>' + esc(t(S.availability)) + ' · <a href="#/needs" style="text-decoration:underline">' + esc(t({ en: "Missing evidence", ar: "أدلة ناقصة" })) + '</a></div></div>';
     return f;
   }
   function page(route, nodes) {
