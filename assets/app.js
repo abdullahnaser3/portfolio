@@ -72,7 +72,7 @@
   function footer() {
     var f = el("footer", { class: "site-foot" });
     f.innerHTML = '<div class="wrap site-foot__in"><div>' + esc(t(S.brand)) + ' · ' + esc(t(S.role)) + ' · ' + esc(t(S.location)) +
-      '</div><div>' + esc(t(S.availability)) + ' · <a href="#/needs" style="text-decoration:underline">' + esc(t({ en: "Missing evidence", ar: "أدلة ناقصة" })) + '</a></div></div>';
+      '</div><div>' + esc(t(S.availability)) + '</div></div>';
     return f;
   }
   function page(route, nodes) {
@@ -206,10 +206,7 @@
     p.sections.forEach(function (s) {
       body += '<section class="case__section" id="s-' + esc(s.id) + '"><h2>' + esc(t(s.label)) + '</h2>';
       (s.paras || []).forEach(function (para) {
-        var text = t(para);
-        if (/\[NEEDS ABDULLAH INPUT:/.test(text)) {
-          body += '<p>' + esc(text).replace(/\[NEEDS ABDULLAH INPUT:([^\]]*)\]/g, '<mark style="background:rgba(125,95,44,.16);color:inherit;padding:1px 4px;border-radius:3px">[NEEDS ABDULLAH INPUT:$1]</mark>') + '</p>';
-        } else body += '<p>' + esc(text) + '</p>';
+        body += '<p>' + esc(t(para)) + '</p>';
       });
       if (s.figures && s.figures.length) {
         body += '<div class="figs' + (s.figures.length === 2 ? ' figs--2' : '') + '">' + s.figures.map(function (f) {
@@ -220,10 +217,6 @@
       }
       body += '</section>';
     });
-    if (p.placeholders && p.placeholders.length) {
-      body += '<div class="need"><h3>' + esc(t({ en: "Missing evidence", ar: "أدلة ناقصة" })) + '</h3><ul>' +
-        p.placeholders.map(function (x) { return '<li>' + esc(t(x)) + '</li>'; }).join("") + '</ul></div>';
-    }
     body += '<nav class="case__nav" aria-label="' + esc(t(S.ui.workTitle)) + '">' +
       (prev ? '<a href="' + base + prev.slug + '"><span class="mono">' + esc(t(S.ui.prev)) + '</span><b>' + esc(t({ en: prev.name, ar: prev.nameAr })) + '</b></a>' : '<span></span>') +
       (next ? '<a href="' + base + next.slug + '" style="text-align:end"><span class="mono">' + esc(t(S.ui.next)) + '</span><b>' + esc(t({ en: next.name, ar: next.nameAr })) + '</b></a>' : '') +
@@ -358,27 +351,6 @@
     });
   }
 
-  /* ---------- checklist ---------- */
-  function needs() {
-    var wrap = el("div", { class: "wrap" });
-    var sec = el("section", { class: "section", style: "border-top:0" });
-    sec.innerHTML = '<p class="eyebrow">' + esc(t(S.ui.needsTitle)) + '</p>' +
-      '<h1 style="font-size:var(--t-h1);margin-bottom:12px">' + esc(t(S.ui.needsTitle)) + '</h1>' +
-      '<p style="max-width:66ch;color:var(--ink-2)">' + esc(t(S.ui.needsLead)) + '</p>' +
-      '<ul class="checklist">' + S.checklist.map(function (c) {
-        return '<li><div><b>' + esc(t(c[0])) + '</b><span>' + esc(t(c[1])) + '</span></div></li>';
-      }).join("") + '</ul>' +
-      '<h2 style="font-size:var(--t-h2);margin:var(--s8) 0 var(--s3)">' + esc(t(S.profileCopy.title)) + '</h2>' +
-      '<p style="max-width:66ch;color:var(--ink-3);font-size:13.5px">' + esc(t(S.profileCopy.lead)) + '</p>' +
-      '<ul class="checklist">' + S.profileCopy.items.map(function (c) {
-        return '<li><div><b>' + esc(t(c[0])) + '</b><span style="color:var(--ink-2);font-size:13.5px">' + esc(t(c[1])) + '</span></div></li>';
-      }).join("") + '</ul>';
-    wrap.appendChild(sec);
-    page("needs", [wrap]);
-    setMeta(t(S.ui.needsTitle) + " — " + t(S.brand), t(S.ui.needsLead), "#/needs");
-    mount();
-  }
-
   function notFound() {
     var wrap = el("div", { class: "wrap" });
     wrap.innerHTML = '<section class="section" style="border-top:0"><h1 style="font-size:var(--t-h1);margin-bottom:12px">404</h1>' +
@@ -464,7 +436,6 @@
     if (h === "exercises") return exercises();
     if (h === "about") return about();
     if (h === "film") return filmPage();
-    if (h === "needs") return needs();
     if (h.indexOf("work/") === 0) return casePage(h.slice(5), false);
     if (h.indexOf("exercises/") === 0) return casePage(h.slice(10), true);
     return notFound();
